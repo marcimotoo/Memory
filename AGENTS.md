@@ -6,6 +6,10 @@ Lies bei Änderungen am Memory-Projekt vor der Umsetzung die dafür relevanten P
 - [HTML-Coding-Konventionen](Lernmaterial/HTML%20-%20Coding-Konventionen.pdf) für Änderungen an HTML und erzeugtem Markup.
 - [TypeScript-Coding-Konventionen](Lernmaterial/TypeScript%20-%20Coding-Konventionen.pdf) für Änderungen an TypeScript-Code.
 
+## TypeScript-Dokumentation
+
+Dokumentiere alle Funktionen und Methoden mit einem TSDoc-Kommentar direkt über der jeweiligen Deklaration.
+
 ## Designvorlage
 
 Lies bei Änderungen an der Benutzeroberfläche oder Spiellogik zuerst die [Memory-Anweisungen](MEMORY-ANWEISUNGEN.md). Sie enthalten die Figma-Maße, Themenvarianten und den vorgesehenen Spielablauf.
