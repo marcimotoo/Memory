@@ -36,7 +36,13 @@ npm run dev
 | Befehl | Zweck |
 | --- | --- |
 | `npm run build` | Prüft TypeScript und erstellt den Produktionsbuild in `dist/`. |
-| `npm run preview` | Zeigt den zuvor erstellten Produktionsbuild lokal an. |
+| `npm run preview` | Zeigt den Build standardmäßig unter [localhost:4173/memory/](http://localhost:4173/memory/) an. |
+
+## Auf den Webserver hochladen
+
+Führe `npm run build` aus und lade den Inhalt von `dist/` in den Serverordner `/memory/` hoch. Dort müssen `index.html` und der Ordner `assets/` direkt nebeneinander liegen. Die Bilder, das Favicon und die Schriftarten sind im Build enthalten.
+
+Für einen anderen Zielpfad ändere zuerst `base` in [vite.config.ts](vite.config.ts) und erstelle den Build erneut.
 
 ## Projektstruktur
 
