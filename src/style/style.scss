@@ -1,32 +1,11 @@
-body {
-  height: 100vh;
-}
-
-.card {
-  height: 100px;
-  aspect-ratio: 1 / 1;
-  background-color: transparent;
-  border: none;
-
-  &__inner {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    transition: all 300ms ease-in-out;
-    transform-style: preserve-3d;
-  }
-
-  &__face {
-    position: absolute;
-    inset: 0;
-    background-color: black;
-    backface-visibility: hidden;
-    &--back {
-      transform: rotateY(180deg);
-      background-color: red;
-    }
-  }
-  &.is-flipped .card__inner {
-    transform: rotateY(180deg);
-  }
-}
+@use 'base/base';
+@use 'layout/main';
+@use 'abstracts/variables';
+@use 'themes/themes';
+@use 'components/buttons';
+@use 'pages/home';
+@use 'pages/settings';
+@use 'pages/game';
+@use 'components/cards';
+@use 'components/dialog';
+@use 'pages/results';
