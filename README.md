@@ -4,9 +4,21 @@ Memory-Spiel als Übungsprojekt der Developer Akademie. Die Oberfläche entsteht
 
 ## Projektstand
 
-Der Prototyp zeigt eine einzelne Karte, die sich beim Anklicken umdreht. Die Grafiken für Code vibes, Gaming, DA Projects und Foods liegen bereits im Projekt.
+Zwei Spieler spielen am selben Gerät. Nach „Play“ wählt ihr ein Thema (Code vibes, Gaming, DA Projects oder Foods), die Startfarbe und 16, 24 oder 36 Karten. „Start“ wird aktiv, sobald alle drei Angaben vorliegen.
 
-Geplant ist ein Memory für zwei Spieler (Blau und Orange) mit 16, 24 oder 36 Karten. Zum vorgesehenen Ablauf gehören die Auswahl von Thema und Spielfeldgröße, die Paarprüfung, die Anzeige von Punktestand und aktuellem Spieler sowie die Auswertung mit Gewinner oder Gleichstand.
+Ein Treffer zählt einen Punkt und derselbe Spieler bleibt am Zug. Bei einem Fehlversuch bleiben beide Motive 800 ms sichtbar. Anschließend drehen sich die Karten zurück und die Farbe wechselt. Über „Exit game“ lässt sich die Runde fortsetzen oder verwerfen.
+
+Nach dem letzten Paar zeigt „Game over“ den Endstand. Danach erscheint der Gewinner oder „DRAW“. Über „Home“ oder „Back to start“ gelangt ihr zur Startseite.
+
+## Abnahme
+
+Der Produktionsbuild wurde in Chrome unter `/memory/` geprüft. Die Prüfung umfasste alle zwölf Kombinationen aus Thema und Raster, beide Startfarben, Treffer, Fehlversuche, Eingabesperre, Fortsetzung, Abbruch, Sieg, Gleichstand und Neustart. Als Layoutreferenzen dienten die Figma-Seiten „Design“ und „Components“ mit Desktop (1440 × 1024) und Widescreen (3440 × 1440).
+
+### Kleine Bildschirme
+
+Unter 1024 Pixel Breite oder 700 Pixel Höhe passt sich die Anordnung an den verfügbaren Platz an. Auf schmalen Smartphones stehen die Einstellungen über der Vorschau und dem Startbutton. Bei geringer Bildschirmhöhe kann man in den Einstellungen nach unten scrollen. Das Spielfeld passt die Kartengröße an die Breite und Höhe des Fensters an.
+
+Im lokalen Chrome-Test wurden alle zwölf Kombinationen aus Thema und Raster in 13 simulierten Fenstergrößen geprüft, darunter 320 × 568, 390 × 844, 844 × 390 und 768 × 1024 Pixel. Auch Abbruchdialog, Endstand, Sieg und Gleichstand wurden auf ihre Darstellung geprüft.
 
 ## Lokal starten
 
