@@ -1,0 +1,19 @@
+* {
+  box-sizing: border-box;
+}
+
+body, h1, h2, p, figure, fieldset, legend, button, input {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  color: white;
+  background: var(--surface);
+  font-family: var(--font);
+}
