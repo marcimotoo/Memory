@@ -1,0 +1,232 @@
+@use '../abstracts/breakpoints';
+
+#game {
+  --card-width: 120px;
+  --card-height: 120px;
+  --gap: 6px;
+  --radius: 0;
+  --player-blue: #0084cf;
+  --player-orange: #ea6905;
+  padding-top: calc(41px + var(--offset));
+
+  &:has([data-size='36']) {
+    padding-top: calc(12px + var(--offset));
+  }
+}
+
+header, .scores, .scores > span, header p {
+  display: flex;
+  align-items: center;
+}
+
+header {
+  margin: auto;
+  width: 1217px;
+  height: 102px;
+  padding: 24px;
+  justify-content: space-between;
+  background: var(--banner);
+  font-size: 32px;
+  font-weight: 700;
+
+  p { gap: 20px; }
+}
+
+.scores {
+  width: fit-content;
+  height: 54px;
+  padding: 0 16px;
+  gap: 40px;
+  border-radius: 10px;
+  background: white;
+  font-size: 30px;
+  font-weight: 700;
+
+  > span {
+    gap: 6px;
+
+    &::before {
+      content: '';
+      width: 22px;
+      height: 28px;
+      background: currentColor;
+      mask: url('../../img/shared/pawn.png') center / contain no-repeat;
+    }
+  }
+
+  .blue { color: #0084cf; }
+  .orange { color: #ea6905; order: -1; }
+
+  strong { font-weight: inherit; }
+}
+
+#turn {
+  width: 40px;
+  height: 40px;
+  background: var(--player-blue);
+  border-radius: 7px;
+
+  &[aria-label='Orange'] { background: var(--player-orange); }
+
+  &::before {
+    content: '';
+    display: block;
+    height: 100%;
+    background: white;
+    mask: url('../../img/shared/pawn.png') center / 24px 30px no-repeat;
+  }
+}
+
+#field {
+  display: grid;
+  grid-template-columns: repeat(6, var(--card-width));
+  grid-auto-rows: var(--card-height);
+  gap: var(--gap);
+  width: fit-content;
+  margin: 54px auto 0;
+
+  &[data-size='16'] {
+    grid-template-columns: repeat(4, var(--card-width));
+    gap: 16px;
+  }
+
+  &[data-size='36'] { margin-top: 20px; }
+}
+
+[data-theme]:not([data-theme='code-vibes']) .scores span span {
+  position: absolute;
+  clip-path: inset(50%);
+}
+
+[data-theme='code-vibes'] {
+  header {
+    height: 62px;
+    padding: 0;
+    font: 400 26px/32px var(--rose);
+
+    p { gap: 8px; }
+  }
+
+  header .scores {
+    min-width: 292px;
+    padding: 0 16px;
+    justify-content: center;
+  }
+  #field[data-size='36'] { margin-top: 54px; }
+
+  .scores {
+    height: 62px;
+    padding: 0 20px;
+    gap: 20px;
+    background: #4dd5bc26;
+    border-radius: 0;
+    font-size: 24px;
+
+    .blue { color: var(--blue); }
+    .orange { color: var(--orange); order: 0; }
+    > span::before { width: 24px; height: 20px; }
+  }
+
+  #turn, .scores > span::before {
+    mask: none;
+    border-radius: 0;
+    clip-path: polygon(0 0, 72% 0, 100% 50%, 72% 100%, 0 100%);
+  }
+
+  #turn {
+    width: 30px;
+    height: 24px;
+    background: var(--blue);
+
+    &::before { display: none; }
+    &[aria-label='Orange'] { background: var(--orange); }
+  }
+}
+
+[data-theme='gaming'] {
+  #game { --card-width: 105px; --radius: 12px; }
+  #turn { border-radius: 0; background: var(--blue); }
+  #turn[aria-label='Orange'] { background: var(--orange); }
+}
+
+[data-theme='developer-academy-projects'] {
+  #game { --card-height: 100px; --radius: 13px; --gap: 8px; color: #1e7594; }
+}
+
+[data-theme='food'] {
+  #game { --card-height: 122px; --card-width: 122px; --gap: 8px; color: #a45212; }
+  #field[data-size='36'] { gap: 4px; }
+  header { font-weight: 600; }
+  .scores { font-family: 'Figtree Variable', sans-serif; }
+}
+
+@include breakpoints.compact {
+  main #game {
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+    min-height: 100dvh;
+
+    header {
+      width: min(100%, 900px);
+      margin: 0 auto;
+      height: auto;
+      padding: 6px;
+      gap: 8px;
+      font-size: 16px;
+      line-height: 1.25;
+
+      p { gap: 6px; }
+    }
+
+    .scores {
+      min-width: 0;
+      height: 44px;
+      font-size: 18px;
+      padding: 0 8px;
+      gap: 14px;
+
+      span span { display: none; }
+    }
+
+    #exit { width: auto; height: 44px; padding: 0 10px; font-size: 16px; }
+    #turn { width: 30px; height: 30px; }
+    #turn::before { mask-size: 18px 22px; }
+  }
+
+  #field {
+    --columns: 6;
+    --rows: 4;
+    --ratio: 1;
+    --available: 100svh - 104px;
+
+    &[data-size='16'] { --columns: 4; }
+    &[data-size='36'] { --rows: 6; }
+    [data-theme='gaming'] & { --ratio: 0.875; }
+    [data-theme='developer-academy-projects'] & { --ratio: 1.2; }
+  }
+
+  #game #field[data-size] {
+    // Limit each card by both the available width and the number of rows.
+    --size: min(var(--card-width), (100vw - 16px) / var(--columns) - 4px,
+      (var(--available)) / var(--rows) * var(--ratio) - 4px);
+    grid-template-columns: repeat(var(--columns), var(--size));
+    grid-auto-rows: calc(var(--size) / var(--ratio));
+    gap: 4px;
+    margin: auto;
+  }
+
+  .card__face { width: 100%; height: 100%; }
+  .card.matched::after { border-width: 2px; }
+}
+
+@media (width < 560px) {
+  main #game header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+
+    p { grid-column: 1 / -1; grid-row: 2; justify-content: center; }
+  }
+
+  #field { --available: 100svh - 140px; }
+}
