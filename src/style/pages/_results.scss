@@ -1,0 +1,206 @@
+@use '../abstracts/breakpoints';
+
+body:has(#score:not([hidden])) {
+  background: var(--end);
+}
+
+#score, #result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-size: 40px;
+  background: var(--end);
+
+  h2 {
+    color: var(--accent);
+    font-size: 130px;
+    font-weight: 800;
+    text-transform: uppercase;
+    text-shadow: 2px 4px 5px #0004;
+  }
+}
+
+#score {
+  padding-top: calc(290px + var(--offset));
+
+  h2 { margin-bottom: 100px; }
+  p { margin-bottom: 16px; }
+  .scores { height: 66px; width: 222px; justify-content: center; }
+}
+
+#result {
+  position: fixed;
+  inset: 0;
+  padding-top: calc(192px + var(--offset));
+  animation: enter 500ms ease-out;
+
+  &:not([data-outcome='Draw']) h2 {
+    color: inherit;
+    font-weight: 700;
+    font-size: 80px;
+    text-transform: none;
+    text-shadow: none;
+  }
+
+  &[data-outcome='Blue'] { --winner: var(--blue); }
+  &[data-outcome='Orange'] { --winner: var(--orange); }
+  &[data-outcome='Draw'] { --winner: var(--accent); }
+
+  &[data-outcome='Draw'] .award { margin-top: 16px; }
+
+  &[data-outcome='Draw'] .award::before {
+    width: 350px;
+    height: 280px;
+    mask-image: url('../../img/shared/scale.png');
+  }
+}
+
+@keyframes enter {
+  from { transform: translateY(-100%); }
+}
+
+.award {
+  margin: 64px 0;
+
+  &::before {
+    content: '';
+    display: block;
+    width: 200px;
+    height: 250px;
+    background: var(--winner);
+    mask: url('../../img/shared/pawn.png') center / contain no-repeat;
+  }
+}
+
+#restart {
+  height: 46px;
+}
+
+[data-theme='code-vibes'] {
+  #score {
+    padding-top: calc(298px + var(--offset));
+    font-size: 26px;
+
+    h2 {
+      width: 998px;
+      height: 138px;
+      font-size: 0;
+      background: url('../../img/shared/game-over.png') center no-repeat;
+    }
+
+    .scores { width: auto; }
+  }
+
+  #result {
+    &[data-outcome='Draw'] {
+      padding-top: calc(222px + var(--offset));
+      .award { margin-top: 54px; }
+
+      h2 {
+        font-size: 0;
+        width: 432px;
+        height: 93px;
+        background: url('../../img/shared/draw.png') center no-repeat;
+      }
+    }
+
+    &:not([data-outcome='Draw']) {
+      padding-top: calc(318px + var(--offset));
+      background: url('../../img/shared/confetti.png') center top / 1234px auto no-repeat var(--end);
+
+      @media (width > 1440px) {
+        background-image: url('../../img/shared/confetti-wide.png');
+        background-size: min(94%, 3252px) auto;
+      }
+
+      h2 {
+        color: var(--winner);
+        font-size: 60px;
+        text-transform: uppercase;
+      }
+    }
+  }
+}
+
+[data-theme='gaming'] {
+  #score, #result {
+    font-size: 28px;
+    font-weight: 700;
+
+    h2 { font-size: 124px; font-weight: 900; }
+  }
+
+  #result:not([data-outcome='Draw']) {
+    h2 { color: var(--winner); font-size: 64px; text-shadow: 3px 4px 5px #0004; }
+    .award::before {
+      width: 288px;
+      height: 344px;
+      mask: none;
+      background: url('../../img/shared/trophy.png') center / contain no-repeat;
+    }
+  }
+}
+
+[data-theme='developer-academy-projects'] .award {
+  filter: drop-shadow(5px 0 white) drop-shadow(-5px 0 white) drop-shadow(0 5px white) drop-shadow(0 -5px white);
+}
+
+[data-theme='food'] {
+  #score h2 { color: white; font-weight: 600; }
+  #result {
+    color: #a45212;
+    background: #f6f6f6;
+
+    h2 { font-weight: 600; }
+    &[data-outcome='Draw'] { color: var(--accent); }
+    &[data-outcome='Draw'] .award { margin-top: 16px; }
+
+  &[data-outcome='Draw'] .award::before { width: 270px; height: 220px; }
+  }
+
+  .award {
+    background: #f6e7d6;
+    padding: 24px 30px;
+    box-shadow: 3px 4px 6px #0003;
+  }
+
+  #restart { box-shadow: 3px 4px 6px #0003; }
+}
+
+@include breakpoints.compact {
+  [data-theme] main #score, [data-theme] main #result[data-outcome] {
+    min-height: 100dvh;
+    justify-content: safe center;
+    padding: 12px;
+    font-size: clamp(18px, 4vw, 28px);
+    overflow: auto;
+
+    h2 { font-size: min(10vw, 13svh); }
+    .award {
+      margin: 4svh 0;
+      zoom: 0.7;
+
+      @media (height < 600px) { zoom: 0.38; }
+    }
+  }
+
+  [data-theme] main #score {
+    h2 { margin-bottom: 6svh; }
+    .scores { gap: 16px; padding: 0 8px; font-size: 19px; }
+  }
+  [data-theme] main #result[data-outcome]:not([data-outcome='Draw']) h2 {
+    font-size: min(9vw, 11svh);
+  }
+
+  [data-theme='code-vibes'] main {
+    #score h2, #result[data-outcome='Draw'] h2 {
+      max-width: 95%;
+      height: 14svh;
+      background-size: contain;
+      font-size: 0;
+    }
+
+    #result[data-outcome]:not([data-outcome='Draw']) { background-size: 100% auto; }
+  }
+}
