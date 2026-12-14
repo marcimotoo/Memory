@@ -1,0 +1,23 @@
+body[data-theme='gaming'] {
+  --surface: #294f60;
+  --banner: #535f78;
+  --accent: #ed1b76;
+  --font: 'Orbitron Variable', sans-serif;
+  --blue: #2298db;
+}
+
+body[data-theme='developer-academy-projects'] {
+  --surface: white;
+  --banner: #f0f2f3;
+  --end: #1e7594;
+  --accent: #fd5b4f;
+  --font: 'Figtree Variable', sans-serif;
+}
+
+body[data-theme='food'] {
+  --surface: white;
+  --banner: #f2e6d9;
+  --end: #f3832d;
+  --accent: #f3832d;
+  --font: 'Klee One', cursive;
+}
