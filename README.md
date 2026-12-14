@@ -13,6 +13,5 @@ npm run dev
 
 `npm run build` prüft TypeScript und erstellt den Produktionsbuild in `dist/`.
 `npm run preview` zeigt einen vorhandenen Produktionsbuild lokal an.
-Derzeit stoppt die TypeScript-Prüfung beim Import von `src/style/style.scss`, weil eine Typdeklaration für SCSS-Importe fehlt.
 
 Die Projektanforderungen und Coding-Konventionen liegen im Ordner [Lernmaterial](Lernmaterial/).
