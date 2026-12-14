@@ -48,11 +48,14 @@ Für einen anderen Zielpfad ändere zuerst `base` in [vite.config.ts](vite.confi
 
 | Pfad | Inhalt |
 | --- | --- |
-| [`index.html`](index.html) | Einstieg und Markup für Spielfeld und Karte |
-| [`src/main.ts`](src/main.ts) | TypeScript-Einstieg und Karteninteraktion |
-| [`src/style/style.scss`](src/style/style.scss) | Styles und Kartenanimation |
+| [`index.html`](index.html) | Ansichten, Dialog und Kartenvorlage |
+| [`src/main.ts`](src/main.ts) | Einstellungen, Zugwechsel, Punkte und Ergebnis |
+| [`src/deck.ts`](src/deck.ts) | Motive, Mischen und Austeilen der Paare |
+| [`src/style/`](src/style/) | SCSS nach dem 7-1-Pattern mit [style.scss](src/style/style.scss) als Einstiegspunkt |
 | [`src/img/`](src/img/) | Grafiken für die vier Themen und gemeinsam verwendete Komponenten |
 | [`Lernmaterial/`](Lernmaterial/) | Projektcheckliste und Coding-Konventionen für HTML und TypeScript |
+
+Die Styles sind auf sieben Ordner verteilt. `abstracts/` enthält die Variablen, `base/` die Grundregeln und `layout/` die Skalierung. In `components/` liegen Buttons, Karten und Dialog, in `pages/` die einzelnen Spielansichten. `themes/` legt Farben und Schriften fest. `vendors/` ist für externe Styles reserviert.
 
 ## Design und Anforderungen
 
