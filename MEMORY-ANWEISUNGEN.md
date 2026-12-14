@@ -2,6 +2,10 @@
 
 Nutze diese Datei zusammen mit der [Memory-Checkliste](Lernmaterial/Memory%20-%20Checkliste.pdf) und der [Figma-Datei „Memory“](https://www.figma.com/design/teDxq4ywNg46iqiWHpHQYM/Memory?node-id=0-1). In Figma enthält die Seite „Design“ die Ansichten und „Components“ die Komponenten. Die Maße stammen aus der Eigenschaftenleiste der Chrome-Leseansicht. Maße mit `≈` sind aus der Ansicht geschätzt. Alle Maße sind in CSS-Pixeln angegeben und beziehen sich auf das Desktop-Design.
 
+## Rolle und Technologien
+
+Arbeite am Memory-Projekt in der Rolle eines Senior-Entwicklers. Verwende SCSS für das Styling und TypeScript für die Spiellogik und Interaktionen.
+
 ## Seiten und Maße
 
 | Ansicht / Element | Breite × Höhe | Gestaltung und Position |
