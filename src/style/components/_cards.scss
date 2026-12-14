@@ -1,0 +1,49 @@
+.card {
+  perspective: 900px;
+  border-radius: var(--radius);
+
+  &__inner {
+    display: block;
+    position: relative;
+    height: 100%;
+    transition: transform 300ms ease-in-out;
+    transform-style: preserve-3d;
+  }
+
+  &__face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+  }
+
+  &__face--front, &.is-flipped .card__inner {
+    transform: rotateY(180deg);
+  }
+
+  &.matched {
+    box-shadow: 0 4px 8px var(--accent);
+    position: relative;
+  }
+
+  &.matched::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 4px solid var(--accent);
+    border-radius: inherit;
+  }
+}
+
+[data-theme='gaming'] {
+  .card { box-shadow: 3px 4px 8px #0004; }
+}
+
+[data-theme='developer-academy-projects'] {
+  .card.matched { --accent: #1e7594; box-shadow: none; }
+  .card.matched::after { border-width: 2px; }
+}
+
+[data-theme='food'] {
+  .card.matched { box-shadow: none; }
+  .card.matched::after { border-width: 2px; }
+}
