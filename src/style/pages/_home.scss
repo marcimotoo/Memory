@@ -1,0 +1,100 @@
+@use '../abstracts/breakpoints';
+
+body:has(#home:not([hidden])) {
+  background: var(--ink);
+}
+
+#home {
+  position: relative;
+  height: max(1024px, 100vh);
+  overflow: hidden;
+  padding-top: calc(338px + var(--offset));
+  font-family: var(--rose);
+  background: var(--ink);
+
+  p, h1 {
+    width: 991px;
+    margin: auto;
+  }
+
+  p {
+    font: 48px/54px Almarai, sans-serif;
+  }
+
+  h1 {
+    font: 700 140px/175px var(--rose);
+    white-space: nowrap;
+  }
+}
+
+.controller {
+  position: absolute;
+  bottom: 15px;
+  left: 0;
+  transform-origin: left center;
+  animation: float 3s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+  to { transform: translateY(-28px) rotate(-8deg); }
+}
+
+#play {
+  width: 250px;
+  height: 98px;
+  margin: 86px auto 0;
+  gap: 20px;
+  font: 700 40px var(--rose);
+
+  &:hover .arrow {
+    transform: scale(1.1);
+    height: 4px;
+  }
+}
+
+.arrow {
+  position: relative;
+  width: 34px;
+  height: 2px;
+  background: currentColor;
+  transition: transform 200ms;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 13px;
+    height: 13px;
+    border: solid currentColor;
+    border-width: 2px 2px 0 0;
+    transform: translateY(-50%) rotate(45deg);
+  }
+}
+
+@include breakpoints.compact {
+  #home {
+    height: auto;
+    min-height: 100dvh;
+    padding: 28svh 0 12svh;
+
+    p, h1 { width: 90%; }
+    p { font-size: clamp(20px, 5vw, 36px); line-height: 1.4; }
+    h1 { font-size: min(12vw, 16svh); line-height: 1.25; }
+  }
+
+  .controller {
+    width: min(55vw, 34svh);
+    bottom: 0;
+    pointer-events: none;
+  }
+
+  #play {
+    position: relative;
+    margin-top: 7svh;
+    width: 192px;
+    height: 64px;
+    font-size: 28px;
+    gap: 12px;
+  }
+}
