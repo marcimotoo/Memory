@@ -29,7 +29,7 @@ let deadline: number;
 let remaining: number;
 let pending: (() => void) | undefined;
 
-init();
+Object.assign(window, { init });
 
 /** Connect each screen to its actions once. */
 function init(): void {
@@ -43,7 +43,10 @@ function init(): void {
   document.querySelector('#restart')!.addEventListener('click', goHome);
 }
 
-/** Show only the active step of the game. */
+/**
+ * Show only the active step of the game.
+ * @param id - ID of the screen to display.
+ */
 function show(id: string): void {
   for (const SCREEN of Array.from(document.querySelectorAll<HTMLElement>('main > section'))) {
     SCREEN.hidden = SCREEN.id !== id;
@@ -64,13 +67,20 @@ function openSettings(): void {
   show('settings');
 }
 
-/** Match the selected theme to its panel in the shared preview graphic. */
+/**
+ * Match the selected theme to its panel in the shared preview graphic.
+ * @param theme - Theme key used to select the preview panel.
+ * @param name - Display name used to label the preview.
+ */
 function setPreview(theme: string, name: string): void {
   document.body.dataset.theme = theme;
   document.querySelector('.preview')!.ariaLabel = name + ' theme preview';
 }
 
-/** Update only the changed value and enable Start after all choices. */
+/**
+ * Update only the changed value and enable Start after all choices.
+ * @param event - Change event from the selected settings radio button.
+ */
 function updateSettings(event: Event): void {
   const INPUT: HTMLInputElement = event.target as HTMLInputElement;
   const LABEL: HTMLElement = document.getElementById(INPUT.name)!;
@@ -84,7 +94,10 @@ function updateSettings(event: Event): void {
   START.disabled = !SETTINGS.checkValidity();
 }
 
-/** Start the selected player with an untouched deck and empty scores. */
+/**
+ * Start the selected player with an untouched deck and empty scores.
+ * @param event - Settings form submission that starts the round.
+ */
 function startGame(event: SubmitEvent): void {
   event.preventDefault();
   const OPTIONS: FormData = new FormData(SETTINGS);
@@ -98,7 +111,10 @@ function startGame(event: SubmitEvent): void {
   show('game');
 }
 
-/** Apply the theme's dialog and result wording. */
+/**
+ * Apply the theme's dialog and result wording.
+ * @param theme - Key of the theme whose wording to use.
+ */
 function setButtons(theme: string): void {
   const GAMING: boolean = theme === 'gaming';
   const LONG_LABEL: boolean = GAMING || theme === 'food';
@@ -114,7 +130,10 @@ function updateStatus(): void {
   SCORES.querySelector('.orange strong')!.textContent = String(POINTS.Orange);
 }
 
-/** Accept only distinct, face-down cards outside a pending evaluation. */
+/**
+ * Accept only distinct, face-down cards outside a pending evaluation.
+ * @param event - Click event used to locate the card on the board.
+ */
 function reveal(event: MouseEvent): void {
   const CARD: HTMLButtonElement | null = (event.target as Element).closest('.card');
   if (!CARD || CARD.disabled || pending) {
@@ -130,7 +149,11 @@ function reveal(event: MouseEvent): void {
   }
 }
 
-/** Keep the scheduled step available for pausing during a flip. */
+/**
+ * Keep the scheduled step available for pausing during a flip.
+ * @param step - Action to run when the timer expires.
+ * @param delay - Time to wait in milliseconds.
+ */
 function schedule(step: () => void, delay: number): void {
   pending = step;
   deadline = performance.now() + delay;

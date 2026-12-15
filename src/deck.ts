@@ -23,7 +23,10 @@ const IMAGES: Record<string, string> = import.meta.glob('./img/*/card-*.png', {
 });
 const TEMPLATE: HTMLTemplateElement = document.querySelector('#card')!;
 
-/** Shuffle in place, choosing each remaining position with equal probability. */
+/**
+ * Shuffle in place, choosing each remaining position with equal probability.
+ * @param cards - Motif indices to reorder.
+ */
 function shuffle(cards: number[]): void {
   for (let index: number = cards.length - 1; index > 0; index--) {
     const OTHER: number = Math.floor(Math.random() * (index + 1));
@@ -31,7 +34,12 @@ function shuffle(cards: number[]): void {
   }
 }
 
-/** Draw distinct motifs before shuffling their pairs. */
+/**
+ * Draw distinct motifs before shuffling their pairs.
+ * @param field - Board element that receives the cards.
+ * @param theme - Key of the theme to use for card images.
+ * @param count - Total number of cards, including both cards in each pair.
+ */
 export function deal(field: HTMLElement, theme: string, count: number): void {
   const POOL: number[] = [...MOTIFS[theme].keys()];
   shuffle(POOL);
@@ -45,7 +53,12 @@ export function deal(field: HTMLElement, theme: string, count: number): void {
   }
 }
 
-/** Clone the card without exposing its motif to screen readers while face down. */
+/**
+ * Clone the card without exposing its motif to screen readers while face down.
+ * @param theme - Key of the theme to use for the card images.
+ * @param motif - Zero-based index of the card motif within the theme.
+ * @param position - Zero-based position used to label the face-down card.
+ */
 function createCard(theme: string, motif: number, position: number): HTMLButtonElement {
   const CARD: HTMLButtonElement = TEMPLATE.content.firstElementChild!.cloneNode(true) as HTMLButtonElement;
   const BACK: HTMLImageElement = CARD.querySelector('img')!;
